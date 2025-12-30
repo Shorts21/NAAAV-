@@ -1,0 +1,31 @@
+{
+  "name": "nexusimage---advanced-agri-analytics",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "react-router-dom": "6.22.3",
+    "react-leaflet": "4.2.1",
+    "leaflet": "1.9.4",
+    "recharts": "2.12.2",
+    "framer-motion": "11.0.8",
+    "lucide-react": "0.344.0",
+    "clsx": "2.1.0",
+    "tailwind-merge": "2.2.1",
+    "@supabase/supabase-js": "2.39.7",
+    "@google/genai": "^1.33.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.14.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "typescript": "~5.8.2",
+    "vite": "^6.2.0"
+  }
+}

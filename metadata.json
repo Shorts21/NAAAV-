@@ -1,0 +1,8 @@
+{
+  "name": "NexusImage - Advanced Agri Analytics",
+  "description": "Sistema avançado de diagnóstico e inteligência agrícola integrando bases de dados técnicas para pragas, solos e clima.",
+  "requestFramePermissions": [
+    "geolocation",
+    "camera"
+  ]
+}

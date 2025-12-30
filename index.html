@@ -1,0 +1,120 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NexusImage</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        dark: {
+                            bg: '#0f172a', // slate-900
+                            card: '#1e293b', // slate-800
+                            border: '#334155', // slate-700
+                            text: '#f1f5f9', // slate-100
+                            muted: '#94a3b8', // slate-400
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-fast': 'pulse 1s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap');
+      
+      .leaflet-container {
+        height: 100%;
+        width: 100%;
+        z-index: 0;
+      }
+      /* Ensure map containers have size */
+      .map-wrapper {
+        position: relative;
+        height: 100%;
+        min-height: 400px;
+        width: 100%;
+      }
+      .marker-potato-selected .leaflet-marker-icon {
+        filter: drop-shadow(0 3px 6px rgba(0,0,0,0.4));
+        transform-origin: bottom;
+      }
+      /* Dark mode map tiles filter */
+      html.dark .leaflet-layer,
+      html.dark .leaflet-control-zoom-in,
+      html.dark .leaflet-control-zoom-out,
+      html.dark .leaflet-control-attribution {
+        filter: invert(100%) hue-rotate(180deg) brightness(95%) contrast(90%);
+      }
+      body {
+          transition: background-color 0.3s ease, color 0.3s ease;
+      }
+
+      /* Futuristic Hero Animations */
+      @keyframes scan {
+        0% { top: 0%; opacity: 0; }
+        15% { opacity: 1; }
+        85% { opacity: 1; }
+        100% { top: 100%; opacity: 0; }
+      }
+      .animate-scan {
+        animation: scan 4s ease-in-out infinite;
+      }
+      .animate-spin-slow {
+        animation: spin 15s linear infinite;
+      }
+      .animate-reverse-spin {
+        animation: spin 20s linear infinite reverse;
+      }
+      @keyframes spin {
+        from { transform: translate(-50%, -50%) rotate(0deg); }
+        to { transform: translate(-50%, -50%) rotate(360deg); }
+      }
+      
+      @keyframes active-pulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 25px 50px -12px rgba(16, 185, 129, 0.25); }
+        50% { transform: scale(0.98); box-shadow: 0 0px 0px 0px rgba(16, 185, 129, 0); }
+      }
+      .animate-active-pulse {
+        animation: active-pulse 1.5s ease-in-out infinite;
+      }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@18.3.1",
+    "react/": "https://esm.sh/react@18.3.1/",
+    "react-dom": "https://esm.sh/react-dom@18.3.1?external=react",
+    "react-dom/": "https://esm.sh/react-dom@18.3.1/",
+    "react-dom/client": "https://esm.sh/react-dom@18.3.1/client?external=react",
+    "react-router-dom": "https://esm.sh/react-router-dom@6.22.3?external=react,react-dom",
+    "react-leaflet": "https://esm.sh/react-leaflet@4.2.1?external=react,react-dom,leaflet",
+    "leaflet": "https://esm.sh/leaflet@1.9.4",
+    "recharts": "https://esm.sh/recharts@2.12.2?external=react,react-dom",
+    "framer-motion": "https://esm.sh/framer-motion@11.0.8?external=react,react-dom",
+    "lucide-react": "https://esm.sh/lucide-react@0.344.0?external=react,react-dom",
+    "clsx": "https://esm.sh/clsx@2.1.0",
+    "tailwind-merge": "https://esm.sh/tailwind-merge@2.2.1",
+    "@supabase/supabase-js": "https://esm.sh/@supabase/supabase-js@2.39.7",
+    "@google/genai": "https://esm.sh/@google/genai@^1.33.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-gray-50 text-gray-900 dark:bg-dark-bg dark:text-dark-text font-sans">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+</body>
+</html>
